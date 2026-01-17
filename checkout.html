@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Оформление заказа</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <h1>Оформление заказа</h1>
+    <a href="index.html">← Вернуться</a>
+
+    <section id="order-section">
+      <h2>Состав заказа</h2>
+      <div id="order-list"></div>
+      <p>Итого с доставкой: <span id="price">0</span> ₽</p>
+    </section>
+
+    <form id="order-form">
+      <input name="username" placeholder="Имя" required />
+      <input name="phone" placeholder="Телефон" required />
+      <input name="address" placeholder="Адрес" required />
+      <input name="email" placeholder="Email" required />
+      <button type="submit">Отправить заказ</button>
+    </form>
+
+    <div id="notify" class="notify hidden">
+      <div class="notify-box">
+        <p id="notify-text"></p>
+        <button id="notify-ok">ОК</button>
+      </div>
+    </div>
+
+    <script src="./script/checkout.js"></script>
+  </body>
+</html>

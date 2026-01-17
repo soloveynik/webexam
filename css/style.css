@@ -1,0 +1,496 @@
+/* ===== BASE ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+  color: #111;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  text-align: center;
+  margin: 18px 0 10px;
+  font-size: 28px;
+}
+
+h2 {
+  margin: 10px 0 10px;
+  font-size: 22px;
+}
+
+a {
+  color: #2e7d32;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ===== TOP NAV (Собрать / Оформить / Заказы) ===== */
+.top-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  flex-wrap: wrap;
+}
+
+.top-nav button {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.top-nav button:hover {
+  border-color: #2e7d32;
+  color: #2e7d32;
+}
+
+/* ===== CATEGORY NAV (Супы, Главные, ...) ===== */
+#nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 16px 12px;
+  flex-wrap: wrap;
+}
+
+#nav button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  background: #eee;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#nav button.active {
+  background: #2e7d32;
+  color: #fff;
+  border-color: #2e7d32;
+}
+
+/* ===== FILTERS BLOCK (если есть) ===== */
+#filters {
+  max-width: 1100px;
+  margin: 0 auto 10px;
+  padding: 0 16px;
+}
+
+#filters-form {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#filters-form h3 {
+  width: 100%;
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+#filters-form label {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#price-min,
+#price-max {
+  width: 120px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+#filters-form button {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 9px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#filters-form button:hover {
+  filter: brightness(0.95);
+}
+
+/* ===== MENU ===== */
+#menu {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 30px;
+}
+
+.menu-section {
+  width: 100%;
+}
+
+.menu-section.hidden {
+  display: none;
+}
+
+/* карточки сеткой */
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* ===== CARD ===== */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #eee;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid #eee;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin: 12px 10px 6px;
+  min-height: 40px;
+}
+
+.card p {
+  margin: 0 0 12px;
+  font-weight: 700;
+  color: #333;
+}
+
+.card button {
+  margin: auto auto 14px;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 130px;
+}
+
+.card button:hover {
+  filter: brightness(0.95);
+}
+
+/* ===== COMBO BLOCK ===== */
+#combo {
+  max-width: 780px;
+  margin: 10px auto 0;
+  padding: 0 16px;
+}
+
+#combo h2 {
+  text-align: left;
+  margin-top: 10px;
+}
+
+.slot {
+  background: #fff;
+  padding: 14px 14px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  box-shadow: 0 1px 7px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+.slot.selected {
+  outline: 2px solid #2e7d32;
+}
+
+#total {
+  max-width: 780px;
+  margin: 12px auto;
+  padding: 0 16px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* ===== CHECKOUT PANEL (sticky) ===== */
+#checkout-panel {
+  position: sticky;
+  bottom: 12px;
+  max-width: 780px;
+  margin: 12px auto 20px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #e7e7e7;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  z-index: 20;
+}
+
+#go-checkout {
+  display: inline-block;
+  background: #2e7d32;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 10px;
+}
+
+#go-checkout:hover {
+  filter: brightness(0.95);
+}
+
+/* ===== CHECKOUT PAGE (две колонки) ===== */
+.checkout-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 30px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+}
+
+#order-section {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+#order-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#order-form {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+#order-form input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+#order-form button {
+  grid-column: 1 / -1;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 11px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#order-form button:hover {
+  filter: brightness(0.95);
+}
+
+/* ===== ORDERS TABLE ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid #eee;
+}
+
+th,
+td {
+  border-bottom: 1px solid #eee;
+  padding: 10px 10px;
+  text-align: left;
+  vertical-align: top;
+  font-size: 14px;
+}
+
+th {
+  background: #f3f3f3;
+  font-weight: 800;
+}
+
+td i {
+  cursor: pointer;
+  margin: 0 6px;
+  font-size: 16px;
+}
+td i:hover {
+  color: #2e7d32;
+}
+
+/* ===== MODAL ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-box {
+  width: 520px;
+  max-width: calc(100% - 24px);
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.modal-header button {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* buttons in modal */
+.actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.actions button {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #e0e0e0;
+}
+
+.actions button:hover {
+  filter: brightness(0.95);
+}
+
+button.danger {
+  background: #e53935;
+  color: #fff;
+}
+
+/* ===== NOTIFY (модальное уведомление как у тебя) ===== */
+.notify {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.notify.hidden {
+  display: none;
+}
+
+.notify-box {
+  background: #fff;
+  padding: 18px 26px;
+  border-radius: 14px;
+  text-align: center;
+  min-width: 280px;
+  max-width: 92%;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.notify-box p {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.notify-box button {
+  background: #ff7043;
+  border: none;
+  color: #fff;
+  padding: 8px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ===== ADAPTIVE ===== */
+@media (max-width: 900px) {
+  .cards-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .checkout-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  #order-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #order-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  #order-list {
+    grid-template-columns: 1fr;
+  }
+
+  th,
+  td {
+    font-size: 13px;
+  }
+}
